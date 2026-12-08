@@ -24,7 +24,7 @@ Svetlé karty majú zaoblenie 12–16 px, jemný okraj alebo mäkký tieň. Port
 
 ## Rozloženie
 
-Pripnutá hlavička s nepriehľadným svetlobéžovým pozadím `#F3E8D4` obsahuje kruhové logo vľavo, navigáciu uprostred a tlačidlo Rezervácia vpravo; pod hlavičkou je jemný spodný tieň. Rozbalená mobilná navigácia má rovnaké nepriehľadné pozadie, aby obsah stránky cez ňu nepresvital. Úvodná sekcia má text bez rámu vľavo a fotografiu vpravo. Obsah je vycentrovaný v kontajneri so šírkou najviac 1200 px, s vyváženými rozostupmi. Na mobile sa dvojstĺpcové sekcie ukladajú pod seba a navigáciu nahrádza hamburger menu. Päta má tmavohnedé pozadie a krémový text.
+Pripnutá hlavička s nepriehľadným svetlobéžovým pozadím `#F3E8D4` obsahuje kruhové logo vľavo, navigáciu uprostred a tlačidlo Rezervácia vpravo; pod hlavičkou je jemný spodný tieň. Rozbalená mobilná navigácia má rovnaké nepriehľadné pozadie, aby obsah stránky cez ňu nepresvital. Navigačné odkazy na sekcie používajú plynulé rolovanie a jednotné globálne `scroll-padding-top`, nastavené na skutočnú výšku pripnutej hlavičky plus približne 24 px: 124 px na desktope (hlavička 100 px) a 106 px na tablete a mobile (hlavička 82 px). Nepoužívaj súčasne lokálne `scroll-margin-top`, aby sa odsadenia nesčítavali. Posledná sekcia musí mať dostatočný priestor na konci dokumentu, aby sa jej začiatok dal zobraziť pod hlavičkou aj pri rolovaní na koniec. Úvodná sekcia má text bez rámu vľavo a fotografiu vpravo. Obsah je vycentrovaný v kontajneri so šírkou najviac 1200 px, s vyváženými rozostupmi. Na mobile sa dvojstĺpcové sekcie ukladajú pod seba a navigáciu nahrádza hamburger menu. Päta má tmavohnedé pozadie a krémový text.
 
 ## Pravidlá konzistentnosti
 
