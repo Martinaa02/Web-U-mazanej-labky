@@ -8,7 +8,7 @@ Web má pôsobiť útulne, hrejivo, prirodzene a elegantne. Atmosféru kaviarne 
 
 ## Farebná paleta
 
-Dominantnou farbou pozadia je krémová `#FAF6EF`. Piesková béžová `#E8D1A7` sa používa na hlavičku, striedané sekcie a jemné okraje. Tlmená olivová `#9D9167` slúži na dekorácie a drobné akcenty. Hrdzavohnedá `#743014` je farbou primárnych tlačidiel a sloganu, karamelová hnedá `#84592B` farbou hover efektov, odkazov a interaktívnych okrajov. Tmavá čokoládová `#442D1C` sa používa na nadpisy, hlavný text, navigáciu a pätu. Karty a formulárové polia majú slonovinové pozadie `#FFFCF5`, sekundárny text farbu `#6B5543`. Na chyby sa používa `#A12C28`, na úspešné stavy a zelené označenia `#3F6544`. Farby definuj pomocou CSS premenných a dodrž čitateľný kontrast.
+Dominantnou farbou pozadia je krémová `#FAF6EF`. Piesková béžová `#E8D1A7` sa používa na striedané sekcie a jemné okraje. Hlavička a rozbalená navigácia majú nepriehľadné svetlobéžové pozadie `#F3E8D4`, zladené s výsledným odtieňom béžovej výplne informačných kariet `rgba(232, 209, 167, 0.38)` na krémovom pozadí. Informačné karty a hover sekundárnych tlačidiel používajú túto polopriehľadnú béžovú výplň. Tlmená olivová `#9D9167` slúži na dekorácie a drobné akcenty. Hrdzavohnedá `#743014` je farbou primárnych tlačidiel a sloganu, karamelová hnedá `#84592B` farbou hover efektov, odkazov a interaktívnych okrajov. Tmavá čokoládová `#442D1C` sa používa na nadpisy, hlavný text, navigáciu a pätu. Karty a formulárové polia majú slonovinové pozadie `#FFFCF5`, sekundárny text farbu `#6B5543`. Na chyby sa používa `#A12C28`, na úspešné stavy a zelené označenia `#3F6544`. Farby definuj pomocou CSS premenných a dodrž čitateľný kontrast.
 
 ## Písmo a typografia
 
@@ -16,7 +16,7 @@ Nadpisy a názov kaviarne používajú elegantné serifové písmo Georgia s vá
 
 ## Tlačidlá a odkazy
 
-Primárne tlačidlo má v stave Default hrdzavohnedú výplň `#743014` a svetlý text `#FFFCF5`. Pri Hover sa výplň zmení na karamelovú hnedú `#84592B`, pri stlačení (MouseDown) na tmavú čokoládovú `#442D1C`. Sekundárne tlačidlo má transparentné pozadie, karamelový text a okraj; pri Hover získa béžové pozadie a tmavohnedý text. Tlačidlá majú mierne zaoblené rohy (8–12 px), pohodlné odsadenie a minimálnu výšku 44 px, nie oválny tvar. Odkazy a vybrané prvky musia mať rozpoznateľný stav Selected, Focused aj pri ovládaní klávesnicou.
+Primárne tlačidlo má v stave Default hrdzavohnedú výplň `#743014` a svetlý text `#FFFCF5`. Pri Hover sa výplň zmení na karamelovú hnedú `#84592B`, pri stlačení (MouseDown) na tmavú čokoládovú `#442D1C`. Sekundárne tlačidlo má transparentné pozadie, karamelový text a okraj; pri Hover získa jemnú béžovú výplň `rgba(232, 209, 167, 0.38)` zhodnú s informačnými kartami a tmavohnedý text. Tlačidlá majú mierne zaoblené rohy (8–12 px), pohodlné odsadenie a minimálnu výšku 44 px, nie oválny tvar. Odkazy a vybrané prvky musia mať rozpoznateľný stav Selected, Focused aj pri ovládaní klávesnicou.
 
 ## Karty, obrázky a formuláre
 
@@ -24,7 +24,7 @@ Svetlé karty majú zaoblenie 12–16 px, jemný okraj alebo mäkký tieň. Port
 
 ## Rozloženie
 
-Pripnutá béžová hlavička obsahuje kruhové logo vľavo, navigáciu uprostred a tlačidlo Rezervácia vpravo. Úvodná sekcia má text bez rámu vľavo a fotografiu vpravo. Obsah je vycentrovaný v kontajneri so šírkou najviac 1200 px, s vyváženými rozostupmi. Na mobile sa dvojstĺpcové sekcie ukladajú pod seba a navigáciu nahrádza hamburger menu. Päta má tmavohnedé pozadie a krémový text.
+Pripnutá hlavička s nepriehľadným svetlobéžovým pozadím `#F3E8D4` obsahuje kruhové logo vľavo, navigáciu uprostred a tlačidlo Rezervácia vpravo; pod hlavičkou je jemný spodný tieň. Rozbalená mobilná navigácia má rovnaké nepriehľadné pozadie, aby obsah stránky cez ňu nepresvital. Úvodná sekcia má text bez rámu vľavo a fotografiu vpravo. Obsah je vycentrovaný v kontajneri so šírkou najviac 1200 px, s vyváženými rozostupmi. Na mobile sa dvojstĺpcové sekcie ukladajú pod seba a navigáciu nahrádza hamburger menu. Päta má tmavohnedé pozadie a krémový text.
 
 ## Pravidlá konzistentnosti
 
