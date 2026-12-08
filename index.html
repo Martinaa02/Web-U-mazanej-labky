@@ -3,33 +3,65 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Moje portfólio — začiatok</title>
-  <!-- Vzhľad stránky je v samostatnom súbore styles.css (vrstva CSS) -->
+  <title>U mazanej labky - mačacia kaviareň</title>
+  <link rel="icon" type="image/png" href="img/logo.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#domov" aria-label="Domov">
+        <img src="img/logo.png" alt="U mazanej labky">
+      </a>
 
-  <main class="uvitanie">
-    <div class="emoji">👋</div>
-    <h1>Tu vznikne moje portfólio</h1>
-    <p class="podtext">
-      Toto je štartová stránka kurzu <strong>Tvorba webstránok</strong>.
-      Odteraz ju budeš meniť ty — s pomocou AI asistenta.
-    </p>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Otvoriť menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
 
-    <div class="karta">
-      <p class="karta-nadpis">Ako začať:</p>
-      <ol>
-        <li>Otvor <strong>Copilot Chat</strong> (ikona Copilota vpravo) — sem píšeš, čo chceš vytvoriť.</li>
-        <li>Tento súbor <code>index.html</code> si pozri v <strong>živom náhľade</strong>: pravý klik naň → <em>Show Preview</em>.</li>
-        <li>Choď na <strong>Blok 7</strong> kurzu a postupuj podľa neho.</li>
-      </ol>
+      <nav class="main-nav" id="main-nav" aria-label="Hlavná navigácia">
+        <a href="#o-nas">O nás</a>
+        <a href="#macky">Naše mačky</a>
+        <a href="#ponuka">Ponuka</a>
+        <a href="#pravidla">Pravidlá</a>
+        <a href="#podujatia">Podujatia</a>
+        <a href="#galeria">Galéria</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+
+      <a class="reservation-button" href="#rezervacia">Rezervácia</a>
     </div>
+  </header>
 
-    <p class="poznamka">
-      Keď spravíš prvú zmenu, tento text pokojne zmaž — je len na úvod.
-    </p>
+  <main id="domov">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">MAČACIA KAVIAREŇ V MARTINE</p>
+        <h1 id="hero-title">U mazanej labky</h1>
+        <p class="tagline">Kde vonia káva a pradie šťastie.</p>
+        <p class="intro">
+          Na chvíľu spomaľte, vychutnajte si voňavú kávu a nechajte sa očariť
+          spoločnosťou našich mačiek. Vytvorili sme pre vás útulné miesto,
+          kde každá šálka prináša pohodu a každá labka ukrýva svoj vlastný príbeh.
+        </p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#rezervacia">Rezervácia</a>
+          <a class="secondary-button" href="#macky">
+            <span>Spoznaj naše mačky</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-image-wrap" aria-label="Fotografia mačky v kaviarni">
+        <div class="hero-image-frame">
+          <img src="img/hero.webp" alt="Mačka pri šálke kávy v mačacej kaviarni">
+        </div>
+      </div>
+    </section>
   </main>
 
+  <script src="script.js"></script>
 </body>
 </html>

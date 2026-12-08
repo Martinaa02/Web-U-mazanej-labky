@@ -1,59 +1,31 @@
-# Dizajnová referencia — Moja mačička
+# Dizajnová príručka — U mazanej labky
 
-Táto príručka opisuje vizuálny štýl podľa dodaného screenshotu úvodnej stránky mačacej kaviarne. Farby sú odhadnuté z obrázka; pri ďalšej tvorbe ich používaj ako konzistentnú východiskovú paletu.
+Táto príručka určuje vizuálny štýl webu mačacej kaviarne U mazanej labky v Martine. Obsah a funkcie vychádzajú zo zadania webu, rozloženie a texty z prototypu Axure. Farby, typografia a vzhľad prvkov sa riadia touto príručkou, nie vizuálom prototypu.
 
 ## Vizuálny dojem
 
-Útulný, pokojný a hravý dizajn pre mačaciu kaviareň. Pôsobí teplo a osobne, ale vďaka čistému rozloženiu, veľkorysému priestoru a uhladeným detailom zostáva elegantný. Hravosť dodávajú motívy labiek, nálepky a fotografia mačky; zvyšok rozhrania je jednoduchý a prehľadný.
+Web má pôsobiť útulne, hrejivo, prirodzene a elegantne. Atmosféru kaviarne vystihujú teplé zemité farby, prírodné drevo, olivové tóny a fotografie mačiek. Jemné motívy labiek dodávajú dizajnu hravosť bez narušenia jeho pokojného a čistého vzhľadu.
 
 ## Farebná paleta
 
-| Použitie | Odhadovaná farba | Ukážka |
-| --- | --- | --- |
-| Hlavné pozadie | teplá krémová `#F7F0E4` | `#F7F0E4` |
-| Povrch kariet a štítkov | jemná slonovinová `#FFFCF5` | `#FFFCF5` |
-| Primárny text a tlačidlá | tmavá čokoládová `#38251E` | `#38251E` |
-| Sekundárny text | tlmená hnedosivá `#766557` | `#766557` |
-| Akcent | karamelová `#C28B43` | `#C28B43` |
-| Dekorácie | svetlá béžová `#EEDFC4` | `#EEDFC4` |
-| Jemné okraje a tiene | piesková `#E8DDCE` | `#E8DDCE` |
-| Stavová bodka | tlmená zelená `#78A77B` | `#78A77B` |
-
-Krémovú používaj ako dominantnú plochu, tmavú čokoládovú na text a hlavné akcie. Karamelová slúži na malé zvýraznenia; nemala by súperiť s fotografiami.
+Dominantnou farbou pozadia je krémová `#FAF6EF`. Piesková béžová `#E8D1A7` sa používa na hlavičku, striedané sekcie a jemné okraje. Tlmená olivová `#9D9167` slúži na dekorácie a drobné akcenty. Hrdzavohnedá `#743014` je farbou primárnych tlačidiel a sloganu, karamelová hnedá `#84592B` farbou hover efektov, odkazov a interaktívnych okrajov. Tmavá čokoládová `#442D1C` sa používa na nadpisy, hlavný text, navigáciu a pätu. Karty a formulárové polia majú slonovinové pozadie `#FFFCF5`, sekundárny text farbu `#6B5543`. Na chyby sa používa `#A12C28`, na úspešné stavy a zelené označenia `#3F6544`. Farby definuj pomocou CSS premenných a dodrž čitateľný kontrast.
 
 ## Písmo a typografia
 
-- **Nadpisy a značka:** výrazné serifové písmo s mäkkým, klasickým charakterom. Vhodný dojem poskytne napríklad *Georgia* alebo *Playfair Display*.
-- **Bežný text a navigácia:** čisté, dobre čitateľné bezpätkové písmo, napríklad *Inter*, *Nunito Sans* alebo systémové sans-serif.
-- **Dôraz v nadpise:** vybrané slová môžu byť kurzívou a akcentovou karamelovou farbou.
-- **Hierarchia:** veľký dominantný titulok, krátky odsek so vzdušným riadkovaním a malé, kapitálkami písané lokalizačné označenie s väčším rozostupom písmen.
-- **Kontrast:** nadpisy a tlačidlá sú tmavé a výrazné; sekundárny text je menší a tlmenejší.
+Nadpisy a názov kaviarne používajú elegantné serifové písmo Georgia s váhou 600–700. Názov v hero sekcii je dominantný, slogan jemnejší, kurzívny a hrdzavohnedý. Bežný text, navigácia a formuláre používajú Arial alebo Helvetica, s prirodzeným zalamovaním a vzdušným riadkovaním. Lokalizačné označenie je menšie, písané veľkými písmenami s väčšími rozostupmi.
 
 ## Tlačidlá a odkazy
 
-- Primárne tlačidlo má tmavohnedú výplň, svetlý tučný text a plne zaoblené „pilulkové“ rohy.
-- Použi pohodlné vnútorné odsadenie a jemný tieň, aby tlačidlo pôsobilo hmatateľne, nie ťažko.
-- Sekundárna akcia je jednoduchý textový odkaz s tenkým podčiarknutím a šípkou; nemá konkurovať primárnemu tlačidlu.
-- Zachovaj zreteľný kontrast textu voči pozadiu a viditeľný stav pri interakcii.
+Primárne tlačidlo má v stave Default hrdzavohnedú výplň `#743014` a svetlý text `#FFFCF5`. Pri Hover sa výplň zmení na karamelovú hnedú `#84592B`, pri stlačení (MouseDown) na tmavú čokoládovú `#442D1C`. Sekundárne tlačidlo má transparentné pozadie, karamelový text a okraj; pri Hover získa béžové pozadie a tmavohnedý text. Tlačidlá majú mierne zaoblené rohy (8–12 px), pohodlné odsadenie a minimálnu výšku 44 px, nie oválny tvar. Odkazy a vybrané prvky musia mať rozpoznateľný stav Selected, Focused aj pri ovládaní klávesnicou.
 
-## Karty, obrázky a dekorácie
+## Karty, obrázky a formuláre
 
-- Hlavnú fotografiu prezentuj ako výraznú kartu s hrubým svetlým rámom, veľkým zaoblením a mäkkým tieňom.
-- Mierne pootočenie fotografie alebo rámu môže vytvoriť neformálny, scrapbookový dojem.
-- Krátke informácie umiestňuj do svetlých plávajúcich štítkov s oblinami a jemným tieňom.
-- Labky a podobné ilustrácie používaj ako nenápadné dekorácie v svetlej béžovej; nesmú znižovať čitateľnosť.
-- Jemné linky a okraje oddeľujú obsah bez tvrdých kontrastov.
+Svetlé karty majú zaoblenie 12–16 px, jemný okraj alebo mäkký tieň. Portrétové fotografie v sekciách Domov a O nás majú zaoblenie 16–20 px, bez hrubých rámov a pootočenia. Používaj pripravené lokálne obrázky z `img/`, zachovaj ich proporcie, pridaj alternatívne texty a mimo úvodného zobrazenia použi lazy loading. Formuláre majú viditeľné popisy polí, svetlé pozadie, karamelové okraje a rohy 8 px. Chyby aj úspešné stavy dopĺňaj textovou správou. Jemné dekoratívne motívy mačacích labiek používaj striedmo, v tlmených olivových odtieňoch a s nízkym kontrastom; umiestňuj ich do voľného priestoru tak, aby neprekrývali ani nerušili obsah.
 
 ## Rozloženie
 
-- Hlavička je nízka a čistá: značka vľavo, navigácia v strede a výrazná rezervácia vpravo.
-- Úvodná sekcia používa dve vyvážené časti: text a akcie vľavo, veľkú fotografiu vpravo.
-- Obsah má dostatok voľného priestoru; prvky nie sú natlačené na seba ani na okraje.
-- Pri menších obrazovkách zachovaj rovnakú hierarchiu: značka a hlavná akcia zostanú ľahko dostupné, text predchádza fotografii a dekorácie neprekážajú obsahu.
+Pripnutá béžová hlavička obsahuje kruhové logo vľavo, navigáciu uprostred a tlačidlo Rezervácia vpravo. Úvodná sekcia má text bez rámu vľavo a fotografiu vpravo. Obsah je vycentrovaný v kontajneri so šírkou najviac 1200 px, s vyváženými rozostupmi. Na mobile sa dvojstĺpcové sekcie ukladajú pod seba a navigáciu nahrádza hamburger menu. Päta má tmavohnedé pozadie a krémový text.
 
 ## Pravidlá konzistentnosti
 
-1. Uprednostňuj teplé, tlmené odtiene pred čistou bielou, čiernou a sýtymi farbami.
-2. Zaoblenia a tiene používaj mäkko a konzistentne.
-3. Hravé prvky nech sú drobné; hlavný dojem má zostať elegantný a pokojný.
-4. Fotografia mačky je emocionálnym stredobodom stránky, nie iba ďalšou dekoráciou.
+Zachovaj rovnaký vizuálny štýl na všetkých stránkach, používaj skutočné texty a fotografie. Nepreberaj modré tlačidlá, sivé placeholdery ani pomocné rámiky z Axure. Dodrž prístupnosť, viditeľný focus, kontrast textu a responzivitu bez vodorovného rolovania. Web vytváraj postupne v čistom HTML, CSS a JavaScripte bez externých frameworkov a knižníc. Po každom kroku počkaj na kontrolu.
