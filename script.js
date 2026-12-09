@@ -978,7 +978,16 @@ if (menuList) {
         const name = document.createElement("div");
         name.className = "menu-item-name";
         const strong = document.createElement("strong");
-        if (item.cat) strong.append(document.createTextNode("🐾 "));
+        if (item.cat) {
+          const pawIcon = document.createElement("span");
+          pawIcon.setAttribute("aria-hidden", "true");
+          pawIcon.textContent = "🐾 ";
+          strong.append(pawIcon);
+          const pawText = document.createElement("span");
+          pawText.className = "visually-hidden";
+          pawText.textContent = " Mačacia špecialita";
+          strong.append(pawText);
+        }
         strong.append(document.createTextNode(item.name));
         name.append(strong);
 
@@ -989,11 +998,15 @@ if (menuList) {
           name.append(size);
         }
         if (item.vegan && categoryId !== "vegan") {
-          const leaf = document.createElement("span");
-          leaf.className = "menu-item-mark";
-          leaf.setAttribute("aria-label", "Vegánska položka");
-          leaf.textContent = " 🌿";
-          name.append(leaf);
+          const leafIcon = document.createElement("span");
+          leafIcon.className = "menu-item-mark";
+          leafIcon.setAttribute("aria-hidden", "true");
+          leafIcon.textContent = " 🌿";
+          name.append(leafIcon);
+          const leafText = document.createElement("span");
+          leafText.className = "visually-hidden";
+          leafText.textContent = " Vegánska položka";
+          name.append(leafText);
         }
 
         const price = document.createElement("span");

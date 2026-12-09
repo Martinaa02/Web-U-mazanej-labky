@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Preskočiť na obsah</a>
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="index.html#domov" aria-label="Domov">
@@ -29,7 +30,7 @@
     </div>
   </header>
 
-  <main class="events-page">
+  <main class="events-page" id="main-content" tabindex="-1">
     <h1 class="visually-hidden">Podujatia</h1>
     <div class="events-layout">
       <div class="events-sidebar">
@@ -53,7 +54,7 @@
         </section>
       </div>
 
-      <aside class="event-detail-panel" aria-labelledby="event-title">
+      <aside class="event-detail-panel" aria-label="Detail podujatia">
         <p class="event-empty-prompt" id="event-empty-prompt">Vyberte si podujatie, ktoré vás zaujalo.</p>
         <section class="event-detail" id="event-detail" aria-live="polite" hidden>
           <div class="event-detail-heading">
@@ -74,6 +75,7 @@
           <p class="event-registration-closed" id="event-registration-closed" role="status" hidden>Prihlasovanie na toto podujatie je ukončené.</p>
           <form class="reservation-card event-registration-card" id="event-registration-form" novalidate>
             <fieldset id="event-registration-fields" disabled>
+              <legend class="visually-hidden">Prihláška na podujatie</legend>
               <div class="reservation-fields">
                 <div class="form-field">
                   <label for="event-name">Meno a priezvisko</label>
@@ -141,10 +143,10 @@
           +421 000 000 000<br>
           <a href="mailto:kontakt@umazanejlabky.sk">kontakt@umazanejlabky.sk</a>
           <span class="profile-social-links">
-            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook (otvorí sa v novej karte)">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 8h3V4h-3c-3 0-5 2-5 5v3H6v4h3v6h4v-6h3l1-4h-4V9c0-.7.3-1 1-1z"/></svg>
             </a>
-            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (otvorí sa v novej karte)">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
             </a>
           </span>
