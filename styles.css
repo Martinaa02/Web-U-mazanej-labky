@@ -975,6 +975,80 @@ main > section:last-child {
   font-weight: 600;
 }
 
+.profile-status-adoption {
+  background: rgba(232, 209, 167, 0.72);
+  color: var(--chocolate) !important;
+}
+
+.profile-adoption {
+  margin-top: 32px;
+  padding: 26px 30px;
+  background: var(--card-beige);
+  border: 1px solid rgba(232, 209, 167, 0.9);
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(68, 45, 28, 0.05);
+}
+
+.cat-profile-page > .profile-adoption {
+  min-height: 0;
+}
+
+.profile-adoption h2,
+.profile-adoption h3,
+.adoption-steps h4 {
+  color: var(--chocolate);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 700;
+}
+
+.profile-adoption h2 {
+  margin: 0 0 16px;
+  font-size: 30px;
+  line-height: 1.15;
+}
+
+.profile-adoption > h3,
+.adoption-responsibility h3 {
+  margin: 0 0 8px;
+  font-size: 21px;
+  line-height: 1.25;
+}
+
+.profile-adoption p,
+.adoption-steps h4 {
+  margin: 0;
+  color: var(--secondary-text);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.adoption-steps {
+  display: grid;
+  gap: 16px;
+  margin: 18px 0 0;
+  padding-left: 24px;
+}
+
+.adoption-steps li {
+  padding-left: 4px;
+  color: var(--primary);
+}
+
+.adoption-steps h4 {
+  margin-bottom: 4px;
+  color: var(--chocolate);
+}
+
+.adoption-steps p + p {
+  margin-top: 8px;
+}
+
+.adoption-responsibility {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(132, 89, 43, 0.3);
+}
+
 .profile-likes,
 .profile-story {
   margin-top: 22px;
@@ -1177,6 +1251,15 @@ main > section:last-child {
     margin-bottom: 22px;
   }
 
+  .profile-adoption {
+    margin-top: 26px;
+    padding: 22px 18px;
+  }
+
+  .profile-adoption h2 {
+    font-size: 26px;
+  }
+
   .profile-footer {
     padding: 28px 20px 14px;
   }
@@ -1195,6 +1278,10 @@ main > section:last-child {
   .profile-facts,
   .profile-footer-main {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .profile-adoption {
+    padding: 20px 16px;
   }
 
   .profile-footer-brand {
