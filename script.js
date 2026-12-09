@@ -433,7 +433,7 @@ if (eventCalendarGrid) {
       dayButton.className = "event-calendar-day";
       dayButton.textContent = String(dayNumber);
       dayButton.setAttribute("aria-label", `${dayNumber} ${monthNames[calendarMonth]} ${calendarYear} – ${eventItem.title}`);
-      dayButton.setAttribute("aria-pressed", String(selectedEvent && eventItem.id === selectedEvent.id));
+      dayButton.setAttribute("aria-pressed", String(Boolean(selectedEvent && eventItem.id === selectedEvent.id)));
       if (selectedEvent && eventItem.id === selectedEvent.id) dayButton.classList.add("is-selected");
       if (hasEventStarted(eventItem)) dayButton.classList.add("is-past");
       dayButton.addEventListener("click", () => selectEvent(eventItem.id, "calendar"));
@@ -449,7 +449,7 @@ if (eventCalendarGrid) {
       card.type = "button";
       card.className = "event-list-card";
       card.setAttribute("aria-label", `Viac info: ${eventItem.title}`);
-      card.setAttribute("aria-pressed", String(selectedEvent && eventItem.id === selectedEvent.id));
+      card.setAttribute("aria-pressed", String(Boolean(selectedEvent && eventItem.id === selectedEvent.id)));
       if (selectedEvent && eventItem.id === selectedEvent.id) card.classList.add("is-selected");
 
       const eventDateValue = new Date(`${eventItem.date}T12:00:00`);
@@ -621,7 +621,11 @@ if (eventCalendarGrid) {
   };
 
   const compactCalendarMedia = window.matchMedia("(max-width: 980px)");
-  compactCalendarMedia.addEventListener("change", renderCalendar);
+  if (compactCalendarMedia.addEventListener) {
+    compactCalendarMedia.addEventListener("change", renderCalendar);
+  } else if (compactCalendarMedia.addListener) {
+    compactCalendarMedia.addListener(renderCalendar);
+  }
 
   previousMonthButton.addEventListener("click", () => changeMonth(-1));
   nextMonthButton.addEventListener("click", () => changeMonth(1));
@@ -894,9 +898,22 @@ if (menuList) {
     const preload = new Image();
     preload.decoding = "async";
     preload.src = source;
-    const ready = preload.decode ? preload.decode() : new Promise((resolve) => {
-      preload.onload = resolve;
-    });
+    let ready;
+    if (preload.decode) {
+      ready = preload.decode().catch(() => new Promise((resolve) => {
+        if (preload.complete) {
+          resolve();
+        } else {
+          preload.onload = resolve;
+          preload.onerror = resolve;
+        }
+      }));
+    } else {
+      ready = new Promise((resolve) => {
+        preload.onload = resolve;
+        preload.onerror = resolve;
+      });
+    }
     preloadedMenuPhotos.set(source, ready);
     return ready;
   };
