@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Podujatia — U mazanej labky</title>
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html#domov" aria-label="Domov">
+        <img src="img/logo.png" alt="U mazanej labky">
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Otvoriť menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Hlavná navigácia">
+        <a href="index.html#o-nas">O nás</a>
+        <a href="index.html#macky">Naše mačky</a>
+        <a href="index.html#ponuka">Ponuka</a>
+        <a href="index.html#pravidla">Pravidlá</a>
+        <a href="podujatia.html" aria-current="page">Podujatia</a>
+        <a href="galeria.html">Galéria</a>
+        <a href="index.html#kontakt">Kontakt</a>
+      </nav>
+      <a class="reservation-button" href="index.html#rezervacia">Rezervácia</a>
+    </div>
+  </header>
+
+  <main class="events-page">
+    <h1 class="visually-hidden">Podujatia</h1>
+    <div class="events-layout">
+      <div class="events-sidebar">
+        <section class="event-calendar-card" aria-labelledby="event-calendar-title">
+          <div class="event-calendar-heading">
+            <h2 id="event-calendar-title">December 2026</h2>
+            <div class="event-calendar-controls">
+              <button type="button" id="event-previous-month" aria-label="Predchádzajúci mesiac">‹</button>
+              <button type="button" id="event-next-month" aria-label="Nasledujúci mesiac">›</button>
+            </div>
+          </div>
+          <div class="event-weekdays" aria-hidden="true">
+            <span>Po</span><span>Ut</span><span>Str</span><span>Štv</span><span>Pi</span><span>So</span><span>Ne</span>
+          </div>
+          <div class="event-calendar-grid" id="event-calendar-grid" role="group" aria-label="Dátumy v kalendári"></div>
+        </section>
+
+        <section class="event-list-section" aria-labelledby="event-list-title">
+          <h2 id="event-list-title">Naše podujatia</h2>
+          <div class="event-list" id="event-list"></div>
+        </section>
+      </div>
+
+      <aside class="event-detail-panel" aria-labelledby="event-title">
+        <p class="event-empty-prompt" id="event-empty-prompt">Vyberte si podujatie, ktoré vás zaujalo.</p>
+        <section class="event-detail" id="event-detail" aria-live="polite" hidden>
+          <div class="event-detail-heading">
+            <img class="event-detail-image" id="event-image" src="img/akcie/mikulas.webp" alt="Vianočná výzdoba, punč a mačka v kaviarni" fetchpriority="high">
+            <div class="event-detail-summary">
+              <h2 id="event-title">Mikuláš s mačičkami</h2>
+              <p class="event-detail-date" id="event-date">6.12. 2026, 16:00</p>
+              <p class="event-detail-price" id="event-price">Cena: 6€ / osoba</p>
+              <p class="event-detail-capacity" id="event-capacity">Kapacita: 20 osôb</p>
+              <p class="event-detail-team" id="event-team" hidden></p>
+            </div>
+          </div>
+          <p class="event-description" id="event-description">Zažite Mikuláša trochu netradične – v spoločnosti našich chlpatých hostiteľov! Čaká vás čarovná vianočná atmosféra, voňavý punč, chutné mačacie sušienky a malé mikulášske prekvapenie. Príďte si oddýchnuť od predvianočného zhonu a užite si popoludnie plné pohody, radosti a mačacieho pradenia. Vianočné občerstvenie a mikulášsky balíček sú zahrnuté v cene.</p>
+        </section>
+
+        <section class="event-registration" id="event-registration" aria-labelledby="event-registration-title" hidden>
+          <h2 id="event-registration-title">Prihlásiť sa na podujatie</h2>
+          <p class="event-registration-closed" id="event-registration-closed" role="status" hidden>Prihlasovanie na toto podujatie je ukončené.</p>
+          <form class="reservation-card event-registration-card" id="event-registration-form" novalidate>
+            <fieldset id="event-registration-fields" disabled>
+              <div class="reservation-fields">
+                <div class="form-field">
+                  <label for="event-name">Meno a priezvisko</label>
+                  <input id="event-name" name="name" type="text" autocomplete="name" required aria-describedby="event-name-error">
+                  <span class="field-error" id="event-name-error"></span>
+                </div>
+                <div class="form-field">
+                  <label for="event-phone">Telefón</label>
+                  <input id="event-phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="event-phone-error">
+                  <span class="field-error" id="event-phone-error"></span>
+                </div>
+                <div class="form-field">
+                  <label for="event-email">E-mail</label>
+                  <input id="event-email" name="email" type="email" autocomplete="email" required aria-describedby="event-email-error">
+                  <span class="field-error" id="event-email-error"></span>
+                </div>
+                <div class="form-field">
+                  <label for="event-guests">Počet osôb</label>
+                  <input id="event-guests" name="guests" type="number" inputmode="numeric" min="1" max="20" required aria-describedby="event-guests-error">
+                  <span class="field-error" id="event-guests-error"></span>
+                </div>
+              </div>
+              <label class="reservation-consent event-registration-consent" for="event-consent">
+                <input id="event-consent" name="consent" type="checkbox" required aria-describedby="event-consent-error">
+                <span>Súhlasím s <a href="index.html#pravidla">pravidlami kaviarne</a></span>
+              </label>
+              <span class="field-error consent-error" id="event-consent-error"></span>
+              <p class="reservation-error" id="event-form-error" role="alert" aria-live="polite"></p>
+              <p class="reservation-success" id="event-form-success" role="status" aria-live="polite"></p>
+              <button class="reservation-submit" type="submit">Odoslať prihlášku</button>
+            </fieldset>
+          </form>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="profile-footer">
+    <div class="profile-footer-main">
+      <a class="profile-footer-brand" href="index.html#domov">
+        <img src="img/logo.png" alt="">
+        <span class="profile-footer-brand-copy">
+          <span>U mazanej labky</span>
+          <span class="profile-footer-tagline">Kde vonia káva a pradie šťastie.</span>
+        </span>
+      </a>
+      <div>
+        <h2>Rýchle odkazy</h2>
+        <div class="profile-footer-links">
+          <a href="index.html#domov">Domov</a>
+          <a href="index.html#o-nas">O nás</a>
+          <a href="index.html#macky">Naše mačky</a>
+          <a href="index.html#pravidla">Pravidlá</a>
+          <a href="index.html#ponuka">Ponuka</a>
+          <a href="podujatia.html" aria-current="page">Podujatia</a>
+          <a href="index.html#rezervacia">Rezervácia</a>
+          <a href="galeria.html">Galéria</a>
+        </div>
+      </div>
+      <div>
+        <h2>Kontakt</h2>
+        <address>
+          M. R. Štefánika 24<br>
+          036 01 Martin<br>
+          +421 000 000 000<br>
+          <a href="mailto:kontakt@umazanejlabky.sk">kontakt@umazanejlabky.sk</a>
+          <span class="profile-social-links">
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 8h3V4h-3c-3 0-5 2-5 5v3H6v4h3v6h4v-6h3l1-4h-4V9c0-.7.3-1 1-1z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+            </a>
+          </span>
+        </address>
+      </div>
+    </div>
+    <p class="profile-copyright">© 2026 U mazanej labky. Všetky práva vyhradené.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
