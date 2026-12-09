@@ -236,3 +236,73 @@ if (reservationForm) {
 
   updateTimeOptions();
 }
+
+const galleryItems = Array.from(document.querySelectorAll(".gallery-item"));
+const galleryLightbox = document.querySelector("#gallery-lightbox");
+
+if (galleryItems.length && galleryLightbox) {
+  const lightboxImage = galleryLightbox.querySelector(".gallery-lightbox-image");
+  const closeButton = galleryLightbox.querySelector(".gallery-lightbox-close");
+  const previousButton = galleryLightbox.querySelector(".gallery-lightbox-previous");
+  const nextButton = galleryLightbox.querySelector(".gallery-lightbox-next");
+  let currentGalleryIndex = 0;
+  let lastGalleryTrigger = null;
+  let previousBodyOverflow = "";
+
+  const showGalleryImage = (index) => {
+    currentGalleryIndex = (index + galleryItems.length) % galleryItems.length;
+    const image = galleryItems[currentGalleryIndex].querySelector("img");
+    lightboxImage.src = image.src;
+    lightboxImage.alt = image.alt;
+  };
+
+  const closeGalleryLightbox = () => {
+    galleryLightbox.hidden = true;
+    galleryLightbox.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = previousBodyOverflow;
+    lastGalleryTrigger?.focus();
+  };
+
+  galleryItems.forEach((item, index) => {
+    item.addEventListener("click", () => {
+      lastGalleryTrigger = item;
+      previousBodyOverflow = document.body.style.overflow;
+      showGalleryImage(index);
+      galleryLightbox.hidden = false;
+      galleryLightbox.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      closeButton.focus();
+    });
+  });
+
+  closeButton.addEventListener("click", closeGalleryLightbox);
+  previousButton.addEventListener("click", () => showGalleryImage(currentGalleryIndex - 1));
+  nextButton.addEventListener("click", () => showGalleryImage(currentGalleryIndex + 1));
+
+  galleryLightbox.addEventListener("click", (event) => {
+    if (event.target === galleryLightbox) closeGalleryLightbox();
+  });
+
+  galleryLightbox.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeGalleryLightbox();
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      showGalleryImage(currentGalleryIndex - 1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      showGalleryImage(currentGalleryIndex + 1);
+    } else if (event.key === "Tab") {
+      const buttons = [closeButton, previousButton, nextButton];
+      const currentButtonIndex = buttons.indexOf(document.activeElement);
+      if (event.shiftKey && currentButtonIndex === 0) {
+        event.preventDefault();
+        nextButton.focus();
+      } else if (!event.shiftKey && currentButtonIndex === buttons.length - 1) {
+        event.preventDefault();
+        closeButton.focus();
+      }
+    }
+  });
+}
