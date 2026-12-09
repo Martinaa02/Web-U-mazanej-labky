@@ -24,6 +24,8 @@ Svetlé karty majú zaoblenie 12–16 px, jemný okraj alebo mäkký tieň. Port
 
 Sekcia Pravidlá kaviarne používa dve svetlobéžové karty vedľa seba na desktope a pod sebou na mobile. Nadpisy používajú Georgia, bežný text pravidiel Arial. Pravidlá sú čitateľne oddelené olivovými ikonami labiek a vekové obmedzenie od 12 rokov je výrazne zvýraznené.
 
+Sekcia Rezervácia používa na desktope dvojstĺpcové rozloženie s informačným textom vľavo a svetlobéžovou rezervačnou kartou vpravo. Nadpis a texty karty dodržiavajú Georgia pre nadpisy a Arial pre bežný text; tlačidlo Rezervácia používa rovnaký hrdzavohnedý primárny štýl a stavy ako ostatné primárne tlačidlá.
+
 ## Rozloženie
 
 Pripnutá hlavička s nepriehľadným svetlobéžovým pozadím `#F3E8D4` obsahuje kruhové logo vľavo, navigáciu uprostred a tlačidlo Rezervácia vpravo; pod hlavičkou je jemný spodný tieň. Rozbalená mobilná navigácia má rovnaké nepriehľadné pozadie, aby obsah stránky cez ňu nepresvital. Navigačné odkazy na sekcie používajú plynulé rolovanie a jednotné globálne `scroll-padding-top`, nastavené na skutočnú výšku pripnutej hlavičky plus približne 24 px: 124 px na desktope (hlavička 100 px) a 106 px na tablete a mobile (hlavička 82 px). Nepoužívaj súčasne lokálne `scroll-margin-top`, aby sa odsadenia nesčítavali. Posledná sekcia musí mať dostatočný priestor na konci dokumentu, aby sa jej začiatok dal zobraziť pod hlavičkou aj pri rolovaní na koniec. Úvodná sekcia má text bez rámu vľavo a fotografiu vpravo. Obsah je vycentrovaný v kontajneri so šírkou najviac 1200 px, s vyváženými rozostupmi. Na mobile sa dvojstĺpcové sekcie ukladajú pod seba a navigáciu nahrádza hamburger menu. Päta má tmavohnedé pozadie a krémový text.

@@ -220,6 +220,63 @@
         </article>
       </div>
     </section>
+
+    <section class="reservation-section" id="rezervacia" aria-labelledby="reservation-title">
+      <div class="reservation-copy">
+        <h2 id="reservation-title">Rezervujte si svoju<br>chvíľku pohody</h2>
+        <p>Doprajte si voňavú kávu, niečo dobré pod zub a spoločnosť našich chlpatých hostiteľov.</p>
+        <p>Aby ste si návštevu U mazanej labky mohli vychutnať bez čakania, odporúčame vám rezervovať si stôl vopred.</p>
+        <p>Každá rezervácia je platná na 90 minút. Ak nám to kapacita dovolí, radi vám pobyt predĺžime. Prosíme, nezabudnite sa pred návštevou oboznámiť s <a href="#pravidla">pravidlami kaviarne</a>.</p>
+        <p class="reservation-signoff">Tešíme sa na vás a na všetky spoločné chvíle plné pohody a pradenia!</p>
+      </div>
+
+      <form class="reservation-card" id="reservation-form" novalidate>
+        <div class="reservation-fields">
+          <div class="form-field">
+            <label for="reservation-name">Meno a priezvisko</label>
+            <input id="reservation-name" name="name" type="text" autocomplete="name" aria-describedby="reservation-name-error" required>
+            <span class="field-error" id="reservation-name-error"></span>
+          </div>
+          <div class="form-field">
+            <label for="reservation-guests">Počet osôb</label>
+            <input id="reservation-guests" name="guests" type="number" min="1" max="20" step="1" aria-describedby="reservation-guests-error" required>
+            <span class="field-error" id="reservation-guests-error"></span>
+          </div>
+          <div class="form-field">
+            <label for="reservation-email">E-mail</label>
+            <input id="reservation-email" name="email" type="email" autocomplete="email" aria-describedby="reservation-email-error" required>
+            <span class="field-error" id="reservation-email-error"></span>
+          </div>
+          <div class="form-field">
+            <label for="reservation-date">Dátum návštevy</label>
+            <input id="reservation-date" name="date" type="date" aria-describedby="reservation-date-error" required>
+            <span class="field-error" id="reservation-date-error"></span>
+          </div>
+          <div class="form-field">
+            <label for="reservation-phone">Telefón</label>
+            <input id="reservation-phone" name="phone" type="tel" autocomplete="tel" aria-describedby="reservation-phone-error" required>
+            <span class="field-error" id="reservation-phone-error"></span>
+          </div>
+          <div class="form-field">
+            <label for="reservation-time">Čas návštevy</label>
+            <select id="reservation-time" name="time" aria-describedby="reservation-time-error" required>
+              <option value="">Vyberte čas</option>
+            </select>
+            <span class="field-error" id="reservation-time-error"></span>
+          </div>
+        </div>
+
+        <label class="reservation-consent" for="reservation-consent">
+          <input id="reservation-consent" name="consent" type="checkbox" required>
+          <span>Súhlasím s <a href="#pravidla">pravidlami kaviarne</a></span>
+        </label>
+        <span class="field-error consent-error" id="reservation-consent-error"></span>
+
+        <p class="reservation-error" id="reservation-error" role="alert" aria-live="polite"></p>
+        <button class="reservation-submit" type="submit">ODOSLAŤ REZERVÁCIU</button>
+        <p class="reservation-success" id="reservation-success" role="status" aria-live="polite"></p>
+      </form>
+    </section>
   </main>
 
   <script src="script.js"></script>
