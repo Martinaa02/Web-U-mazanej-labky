@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ponuka — U mazanej labky</title>
+  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="preload" as="image" href="img/ponuka/sezonna.webp" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html#domov" aria-label="Domov">
+        <img src="img/logo.png" alt="U mazanej labky">
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Otvoriť menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Hlavná navigácia">
+        <a href="index.html#o-nas">O nás</a>
+        <a href="index.html#macky">Naše mačky</a>
+        <a href="ponuka.html" aria-current="page">Ponuka</a>
+        <a href="index.html#pravidla">Pravidlá</a>
+        <a href="podujatia.html">Podujatia</a>
+        <a href="galeria.html">Galéria</a>
+        <a href="index.html#kontakt">Kontakt</a>
+      </nav>
+      <a class="reservation-button" href="index.html#rezervacia">Rezervácia</a>
+    </div>
+  </header>
+
+  <main class="menu-page">
+    <a class="menu-back-link" href="index.html#domov">← Späť</a>
+    <h1>Ponuka</h1>
+
+    <div class="menu-categories" role="tablist" aria-label="Kategórie ponuky">
+      <button class="menu-category is-active" type="button" role="tab" id="menu-tab-seasonal" aria-selected="true" aria-controls="menu-panel" data-category="seasonal">Sezónna ponuka</button>
+      <button class="menu-category" type="button" role="tab" id="menu-tab-coffee" aria-selected="false" aria-controls="menu-panel" data-category="coffee" tabindex="-1">Káva a teplé nápoje</button>
+      <button class="menu-category" type="button" role="tab" id="menu-tab-soft" aria-selected="false" aria-controls="menu-panel" data-category="soft" tabindex="-1">Nealkoholické nápoje</button>
+      <button class="menu-category" type="button" role="tab" id="menu-tab-alcohol" aria-selected="false" aria-controls="menu-panel" data-category="alcohol" tabindex="-1">Alkoholické nápoje</button>
+      <button class="menu-category" type="button" role="tab" id="menu-tab-desserts" aria-selected="false" aria-controls="menu-panel" data-category="desserts" tabindex="-1">Dezerty a snacky</button>
+      <button class="menu-category" type="button" role="tab" id="menu-tab-vegan" aria-selected="false" aria-controls="menu-panel" data-category="vegan" tabindex="-1">Vegánska ponuka</button>
+    </div>
+
+    <p class="menu-legend" aria-label="Legenda značiek">
+      <span><span aria-hidden="true">🐾</span> Mačacia špecialita</span>
+      <span aria-hidden="true">·</span>
+      <span><span aria-hidden="true">🌿</span> Vegánska položka</span>
+    </p>
+
+    <section class="menu-content" id="menu-panel" role="tabpanel" aria-labelledby="menu-tab-seasonal">
+      <img class="menu-photo" id="menu-photo" src="img/ponuka/sezonna.webp" alt="Perníkové latte, vianočný punč, škoricové pečivo a sušienky na drevenom stole." fetchpriority="high">
+      <div class="menu-list" id="menu-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="profile-footer">
+    <div class="profile-footer-main">
+      <a class="profile-footer-brand" href="index.html#domov">
+        <img src="img/logo.png" alt="">
+        <span class="profile-footer-brand-copy">
+          <span>U mazanej labky</span>
+          <span class="profile-footer-tagline">Kde vonia káva a pradie šťastie.</span>
+        </span>
+      </a>
+      <div>
+        <h2>Rýchle odkazy</h2>
+        <div class="profile-footer-links">
+          <a href="index.html#domov">Domov</a>
+          <a href="index.html#o-nas">O nás</a>
+          <a href="index.html#macky">Naše mačky</a>
+          <a href="index.html#pravidla">Pravidlá</a>
+          <a href="ponuka.html" aria-current="page">Ponuka</a>
+          <a href="podujatia.html">Podujatia</a>
+          <a href="index.html#rezervacia">Rezervácia</a>
+          <a href="galeria.html">Galéria</a>
+        </div>
+      </div>
+      <div>
+        <h2>Kontakt</h2>
+        <address>
+          M. R. Štefánika 24<br>
+          036 01 Martin<br>
+          +421 000 000 000<br>
+          <a href="mailto:kontakt@umazanejlabky.sk">kontakt@umazanejlabky.sk</a>
+          <span class="profile-social-links">
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 8h3V4h-3c-3 0-5 2-5 5v3H6v4h3v6h4v-6h3l1-4h-4V9c0-.7.3-1 1-1z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+            </a>
+          </span>
+        </address>
+      </div>
+    </div>
+    <p class="profile-copyright">© 2026 U mazanej labky. Všetky práva vyhradené.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

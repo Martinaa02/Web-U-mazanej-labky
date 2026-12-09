@@ -317,7 +317,7 @@ if (eventCalendarGrid) {
       date: "2026-12-06",
       startTime: "16:00",
       dateLabel: "6.12. 2026, 16:00",
-      price: "Cena: 6€ / osoba",
+      price: "Cena: 6 € / osoba",
       capacity: 20,
       capacityLabel: "Kapacita: 20 osôb",
       minGuests: 1,
@@ -332,7 +332,7 @@ if (eventCalendarGrid) {
       startTime: "16:00",
       endTime: "18:00",
       dateLabel: "11.12. 2026, 16:00 – 18:00",
-      price: "Cena: 15€/osoba",
+      price: "Cena: 15 €/osoba",
       capacity: 12,
       capacityLabel: "Kapacita: 12 osôb",
       minGuests: 1,
@@ -347,7 +347,7 @@ if (eventCalendarGrid) {
       startTime: "17:00",
       endTime: "18:30",
       dateLabel: "15.12. 2026, 17:00 – 18:30",
-      price: "Cena: 5€ / osoba",
+      price: "Cena: 5 € / osoba",
       capacity: 20,
       capacityLabel: "Kapacita: 20 osôb",
       minGuests: 2,
@@ -663,4 +663,410 @@ if (eventCalendarGrid) {
   renderCalendar();
   renderEventList();
   renderEventDetail();
+}
+
+const menuList = document.querySelector("#menu-list");
+
+if (menuList) {
+  const shared = {
+    espresso: { name: "Espresso", size: "30 ml", price: "2,00 €", vegan: true },
+    espressoDoppio: { name: "Espresso doppio", size: "60 ml", price: "3,00 €", vegan: true },
+    espressoLungo: { name: "Espresso lungo", size: "90 ml", price: "2,20 €", vegan: true },
+    americano: { name: "Americano", size: "150 ml", price: "2,30 €", vegan: true },
+    lunino: { name: "Lunino čokoládové pokušenie", size: "250 ml", price: "4,20 €", cat: true, vegan: true, description: "Intenzívna horká čokoláda s ovseným mliekom." },
+    bert: { name: "Bertov Earl Grey", size: "400 ml", price: "3,20 €", cat: true, vegan: true, description: "Britský čierny čaj s jemnou vôňou bergamotu." },
+    looseTea: { name: "Sypaný čaj", size: "400 ml", price: "2,90 €", vegan: true },
+    mintTea: { name: "Čerstvý mätový čaj", size: "400 ml", price: "3,20 €", vegan: true },
+    gingerTea: { name: "Čerstvý zázvorový čaj", size: "400 ml", price: "3,20 €", vegan: true },
+    raspberryLemonade: { name: "Malinová limonáda", size: "500 ml", price: "3,90 €", vegan: true, description: "Maliny, citrón a mäta." },
+    elderflowerLemonade: { name: "Bazová limonáda", size: "500 ml", price: "3,70 €", vegan: true, description: "Bazový sirup, citrón a mäta." },
+    citrusMintLemonade: { name: "Citrónovo-mätová limonáda", size: "500 ml", price: "3,70 €", vegan: true, description: "Čerstvý citrón, limetka a mäta." },
+    miinaLemonade: { name: "Miina trojfarebná limonáda", size: "500 ml", price: "4,50 €", cat: true, vegan: true, description: "Hravá kombinácia jahôd, pomaranča a čučoriedok. Pestrá a osviežujúca, presne ako naša Mia." },
+    icedTea: { name: "Domáci ľadový čaj", size: "500 ml", price: "3,50 €", vegan: true },
+    orangeJuice: { name: "Čerstvá pomarančová šťava", size: "250 ml", price: "3,90 €", vegan: true },
+    toffeeBrownie: { name: "Toffee Brownie", size: "110 g", price: "4,60 €", cat: true, vegan: true, description: "Lahodné vegánske čokoládové brownie so slaným karamelom a pekanovými orechmi." },
+    bananaBread: { name: "Banánový chlebík", size: "100 g", price: "3,40 €", vegan: true },
+    hummusToast: { name: "Hummus toast", size: "160 g", price: "4,90 €", vegan: true },
+    avocadoToast: { name: "Avokádový toast", size: "160 g", price: "5,40 €", vegan: true },
+    nuts: { name: "Mix orechov", size: "80 g", price: "2,90 €", vegan: true },
+    saltySticks: { name: "Slané tyčinky", size: "80 g", price: "2,00 €", vegan: true },
+    hotApple: { name: "Horúce jablko", size: "300 ml", price: "3,80 €", vegan: true },
+    winterPunch: { name: "Vianočný nealkoholický punč", size: "300 ml", price: "3,90 €", vegan: true },
+    crumble: { name: "Jablkovo-škoricový crumble", size: "150 g", price: "4,40 €", vegan: true },
+    warmWine: { name: "Varené červené víno", size: "200 ml", price: "4,20 €", description: "Červené víno, pomaranč, škorica a klinčeky." },
+    alcoholicWinterPunch: { name: "Vianočný punč", size: "300 ml", price: "4,90 €", description: "Červené víno, rum, ovocie a vianočné korenie." },
+    irishCoffee: { name: "Írska káva", size: "200 ml", price: "5,50 €", description: "Káva, írska whiskey, trstinový cukor a šľahačka." },
+    bananaSmoothie: { name: "Banánovo-kakaové smoothie", size: "300 ml", price: "4,50 €", vegan: true, description: "Banán, kakao a ovsené mlieko." },
+    forestSmoothie: { name: "Lesné smoothie", size: "300 ml", price: "4,70 €", vegan: true, description: "Čučoriedky, maliny, banán a rastlinné mlieko." },
+    veganCheesecake: { name: "Vegánsky malinový cheesecake", size: "130 g", price: "4,90 €", vegan: true, description: "Jemný kešu krém, orechový základ a malinový preliv." },
+    coconutBalls: { name: "Kokosovo-čokoládové guľôčky", size: "60 g", price: "2,90 €", vegan: true, description: "Datle, kokos a horká čokoláda." },
+    veganPanini: { name: "Vegánske panini", size: "180 g", price: "5,50 €", vegan: true, description: "Grilovaná zelenina, hummus a bazalkové pesto bez syra." }
+  };
+
+  const menuCategories = {
+    seasonal: {
+      title: "Sezónna ponuka",
+      photo: "img/ponuka/sezonna.webp",
+      alt: "Perníkové latte, vianočný punč, škoricové pečivo a sušienky na drevenom stole.",
+      intro: "December – február",
+      sections: [{
+        title: "Zimné mačacie pokušenia",
+        intro: "Keď vonku mrzne, u nás hreje káva a mačacie pradenie.",
+        items: [
+          { name: "Perníkové latte", size: "300 ml", price: "4,20 €", description: "Espresso, jemná mliečna pena, perníkový sirup a voňavá škorica." },
+          { name: "Vianočné cappuccino", size: "200 ml", price: "3,90 €", description: "Cappuccino s vanilkou, škoricou a štipkou kakaa." },
+          { name: "Karamelová horúca čokoláda", size: "250 ml", price: "4,50 €", description: "Mliečna čokoláda so slaným karamelom a šľahačkou." },
+          { name: "Horúce jablko", size: "300 ml", price: "3,80 €", vegan: true, description: "Teplý jablkový nápoj so škoricou, klinčekmi a pomarančom." },
+          { name: "Vianočný nealkoholický punč", size: "300 ml", price: "3,90 €", vegan: true, description: "Ovocná šťava, pomaranč, jablko a voňavé vianočné korenie." },
+          { name: "Perníkový cheesecake", size: "130 g", price: "4,90 €", description: "Krémový cheesecake s perníkovým základom a škoricou." },
+          { name: "Škoricové hniezdo", size: "110 g", price: "3,80 €", description: "Nadýchané kysnuté pečivo so škoricovou náplňou a vanilkovou polevou." },
+          { name: "Vianočné mačacie labky", size: "80 g", price: "3,20 €", description: "Maslové sušienky v tvare mačacích labiek, zdobené čokoládou." },
+          { name: "Jablkovo-škoricový crumble", size: "150 g", price: "4,40 €", vegan: true, description: "Teplé pečené jablká s chrumkavou ovsenou posýpkou." }
+        ]
+      }, {
+        title: "Zimné alkoholické špeciality",
+        items: [
+          shared.warmWine, shared.alcoholicWinterPunch, shared.irishCoffee
+        ]
+      }],
+    },
+    coffee: {
+      title: "Káva a teplé nápoje",
+      photo: "img/ponuka/kava.webp",
+      alt: "Šálky kávy, horúca čokoláda a čaj v útulnej kaviarni.",
+      intro: "Šálka pohody v spoločnosti mačacích labiek.",
+      sections: [
+        { title: "Kávová klasika", items: [
+          shared.espresso, shared.espressoDoppio, shared.espressoLungo, shared.americano,
+          { name: "Cappuccino", size: "180 ml", price: "2,80 €" },
+          { name: "Caffè latte", size: "250 ml", price: "3,20 €" },
+          { name: "Latte macchiato", size: "300 ml", price: "3,40 €" },
+          { name: "Espresso macchiato", size: "50 ml", price: "2,40 €" }
+        ]},
+        { title: "Naše mačacie špeciality", items: [
+          { name: "Oliverov Flat White", size: "180 ml", price: "3,60 €", cat: true, description: "Dvojité espresso s jemnou mliečnou mikropenou." },
+          { name: "Cleo Cappuccino", size: "200 ml", price: "3,40 €", cat: true, description: "Elegantné cappuccino s nadýchanou penou a štipkou kakaa." },
+          { name: "Škoricové latte", size: "300 ml", price: "3,90 €", cat: true, description: "Jemné latte so škoricovým sirupom a voňavou škoricou." },
+          shared.lunino, { name: "Kasperova snehová čokoláda", size: "250 ml", price: "4,20 €", cat: true, description: "Biela horúca čokoláda so šľahačkou a marshmallow." }, shared.bert
+        ]},
+        { title: "Ostatné teplé nápoje", items: [
+          { name: "Horúca mliečna čokoláda", size: "250 ml", price: "3,60 €" },
+          { name: "Matcha latte", size: "250 ml", price: "4,10 €" },
+          { name: "Chai latte", size: "250 ml", price: "3,80 €" },
+          shared.looseTea, shared.mintTea, shared.gingerTea
+        ]},
+        { title: "Doplnky", items: [
+          { name: "Rastlinné mlieko – ovsené alebo sójové", price: "0,40 €" },
+          { name: "Šľahačka", price: "0,50 €" },
+          { name: "Med", price: "0,30 €" }
+        ]}
+      ]
+    },
+    soft: {
+      title: "Nealkoholické nápoje",
+      photo: "img/ponuka/nealko.webp",
+      alt: "Farebné ovocné limonády a ľadové matcha latte.",
+      intro: "Malé osvieženie pre veľké chvíle pohody.",
+      sections: [
+        { title: "Domáce limonády", items: [
+          shared.raspberryLemonade, shared.elderflowerLemonade, shared.citrusMintLemonade, shared.miinaLemonade
+        ]},
+        { title: "Ľadové nápoje", items: [
+          { name: "Ľadová káva", size: "300 ml", price: "3,80 €" },
+          { name: "Ľadové matcha latte", size: "300 ml", price: "4,30 €" },
+          shared.icedTea,
+          { name: "Čokoládový milkshake", size: "300 ml", price: "4,20 €" },
+          { name: "Vanilkový milkshake", size: "300 ml", price: "4,20 €" }
+        ]},
+        { title: "Ostatné nealkoholické nápoje", items: [
+          { name: "Minerálna voda – perlivá/neperlivá", size: "330 ml", price: "1,70 €" },
+          { name: "Džús – pomaranč, jablko, multivitamín", size: "200 ml", price: "2,30 €" },
+          shared.orangeJuice,
+          { name: "Coca-Cola / Coca-Cola Zero", size: "330 ml", price: "2,50 €" },
+          { name: "Tonic", size: "250 ml", price: "2,50 €" },
+          { name: "Džbán vody s citrónom a mätou", size: "1 000 ml", price: "2,00 €" },
+          shared.bananaSmoothie, shared.forestSmoothie
+        ]}
+      ]
+    },
+    alcohol: {
+      title: "Alkoholické nápoje",
+      photo: "img/ponuka/alkohol.webp",
+      alt: "Poháre s miešanými nápojmi, červeným vínom a proseccom.",
+      intro: "Na príjemné stretnutia a výnimočné chvíle.",
+      sections: [
+        { title: "Víno a prosecco", items: [
+          { name: "Biele víno – Pinot Grigio", size: "150 ml", price: "3,50 €" },
+          { name: "Červené víno – Merlot", size: "150 ml", price: "3,50 €" },
+          { name: "Ružové víno – Rosé", size: "150 ml", price: "3,50 €" },
+          { name: "Prosecco", size: "150 ml", price: "4,20 €" }
+        ]},
+        { title: "Miešané nápoje", items: [
+          { name: "Aperol Spritz", size: "250 ml", price: "6,50 €", description: "Aperol, prosecco, sóda a pomaranč." },
+          { name: "Hugo Spritz", size: "250 ml", price: "6,20 €", description: "Prosecco, bazový sirup, sóda, limetka a mäta." },
+          { name: "Gin & Tonic", size: "250 ml", price: "5,90 €", description: "Gin, tonic a limetka." }
+        ]},
+        { title: "Pivo a cider", items: [
+          { name: "Svetlý ležiak – fľaškový", size: "330 ml", price: "2,80 €" },
+          { name: "Jablkový cider", size: "330 ml", price: "3,40 €" }
+        ]},
+        { title: "Zimné špeciality", items: [
+          shared.warmWine, shared.alcoholicWinterPunch, shared.irishCoffee
+        ]}
+      ],
+    },
+    desserts: {
+      title: "Dezerty a snacky",
+      photo: "img/ponuka/dezerty.webp",
+      alt: "Cheesecake, Pavlova, čokoládové brownie a zapekané panini.",
+      intro: "Malé pokušenia, ktorým sa nedá odolať.",
+      sections: [
+        { title: "Naše mačacie špeciality", items: [
+          { name: "Oreov cheesecake", size: "130 g", price: "4,90 €", cat: true, description: "Jemný krémový cheesecake s chrumkavým základom z kakaových sušienok." },
+          { name: "Bellin obláčik", size: "100 g", price: "4,80 €", cat: true, description: "Nadýchaná mini Pavlova so šľahačkou, čučoriedkami a jemným ovocným prelivom." },
+          shared.toffeeBrownie
+        ]},
+        { title: "Sladká klasika", items: [
+          { name: "Tiramisu", size: "130 g", price: "4,50 €" },
+          { name: "Malinový cheesecake", size: "130 g", price: "4,50 €" },
+          { name: "Mrkvová torta", size: "120 g", price: "4,20 €" },
+          { name: "Čokoládová torta", size: "120 g", price: "4,40 €" },
+          { name: "Jablková štrúdľa", size: "120 g", price: "3,50 €" },
+          shared.bananaBread,
+          { name: "Čokoládové cookies", size: "60 g", price: "2,30 €" },
+          shared.veganCheesecake, shared.coconutBalls
+        ]},
+        { title: "Slané dobroty", items: [
+          { name: "Zapekaný toast so šunkou a syrom", size: "150 g", price: "4,50 €" },
+          { name: "Caprese panini", size: "180 g", price: "5,20 €", description: "Mozzarella, paradajky a bazalkové pesto." },
+          shared.hummusToast, shared.avocadoToast,
+          shared.veganPanini,
+          shared.nuts, shared.saltySticks
+        ]}
+      ]
+    },
+    vegan: {
+      title: "Vegánska ponuka",
+      subtitle: "Rastlinné pokušenia",
+      photo: "img/ponuka/vegan.webp",
+      alt: "Avokádový a hummusový toast, malinový cheesecake a rastlinné latte.",
+      intro: "S láskou k prírode, zvieratám a dobrému jedlu.",
+      sections: [
+        { title: "Káva a teplé nápoje", items: [
+          shared.espresso, shared.espressoDoppio, shared.espressoLungo, shared.americano,
+          { name: "Cappuccino s rastlinným mliekom", size: "180 ml", price: "3,20 €" },
+          { name: "Caffè latte s rastlinným mliekom", size: "250 ml", price: "3,60 €" },
+          { name: "Matcha latte s rastlinným mliekom", size: "250 ml", price: "4,50 €" },
+          { name: "Lunino čokoládové pokušenie", size: "250 ml", price: "4,20 €", cat: true, description: "Intenzívna horká čokoláda s ovseným mliekom." },
+          { name: "Bertov Earl Grey", size: "400 ml", price: "3,20 €", cat: true, description: "Britský čierny čaj s jemnou vôňou bergamotu." },
+          shared.looseTea, shared.mintTea, shared.gingerTea
+        ]},
+        { title: "Osviežujúce nápoje", items: [
+          shared.raspberryLemonade, shared.elderflowerLemonade, shared.citrusMintLemonade,
+          { name: "Miina trojfarebná limonáda", size: "500 ml", price: "4,50 €", cat: true, description: "Hravá kombinácia jahôd, pomaranča a čučoriedok. Pestrá a osviežujúca, presne ako naša Mia." },
+          shared.icedTea, shared.orangeJuice,
+          shared.bananaSmoothie, shared.forestSmoothie
+        ]},
+        { title: "Sladké dobroty", items: [
+          shared.toffeeBrownie, shared.bananaBread,
+          shared.veganCheesecake, shared.coconutBalls
+        ]},
+        { title: "Slané dobroty", items: [
+          shared.hummusToast, shared.avocadoToast,
+          shared.veganPanini,
+          shared.nuts, shared.saltySticks
+        ]},
+        { title: "Zimná ponuka", items: [shared.hotApple, shared.winterPunch, shared.crumble] }
+      ],
+      plantNote: "Na výber máte ovsené alebo sójové mlieko. Príplatok 0,40 € je v uvedených cenách rastlinných káv už zahrnutý.",
+      note: "Všetky položky v tejto kategórii pripravujeme bez živočíšnych surovín."
+    }
+  };
+
+  const photo = document.querySelector("#menu-photo");
+  const categoryButtons = Array.from(document.querySelectorAll(".menu-category"));
+  const panel = document.querySelector("#menu-panel");
+  const preloadedMenuPhotos = new Map();
+
+  const preloadMenuPhoto = (source) => {
+    if (preloadedMenuPhotos.has(source)) return preloadedMenuPhotos.get(source);
+
+    const preload = new Image();
+    preload.decoding = "async";
+    preload.src = source;
+    const ready = preload.decode ? preload.decode() : new Promise((resolve) => {
+      preload.onload = resolve;
+    });
+    preloadedMenuPhotos.set(source, ready);
+    return ready;
+  };
+
+  const renderMenu = (categoryId) => {
+    const category = menuCategories[categoryId];
+    if (!category) return;
+
+    categoryButtons.forEach((button) => {
+      const active = button.dataset.category === categoryId;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-selected", String(active));
+      button.tabIndex = active ? 0 : -1;
+    });
+
+    const activeButton = categoryButtons.find((button) => button.dataset.category === categoryId);
+    panel.setAttribute("aria-labelledby", activeButton.id);
+    photo.alt = category.alt;
+    if (preloadedMenuPhotos.has(category.photo) || photo.currentSrc.endsWith(category.photo)) {
+      photo.src = category.photo;
+    } else {
+      preloadMenuPhoto(category.photo).then(() => {
+        if (panel.getAttribute("aria-labelledby") === activeButton.id) {
+          photo.src = category.photo;
+        }
+      }).catch(() => {
+        if (panel.getAttribute("aria-labelledby") === activeButton.id) {
+          photo.src = category.photo;
+        }
+      });
+    }
+
+    menuList.replaceChildren();
+    const title = document.createElement("h2");
+    title.className = "menu-category-title";
+    title.textContent = category.title;
+    menuList.append(title);
+
+    if (category.subtitle) {
+      const subtitle = document.createElement("h3");
+      subtitle.textContent = category.subtitle;
+      menuList.append(subtitle);
+    }
+    if (category.intro) {
+      const categoryIntro = document.createElement("p");
+      categoryIntro.className = "menu-category-intro";
+      categoryIntro.textContent = category.intro;
+      menuList.append(categoryIntro);
+    }
+    if (category.categoryNote) {
+      const categoryIntro = document.createElement("p");
+      categoryIntro.className = "menu-category-intro";
+      categoryIntro.textContent = category.categoryNote;
+      menuList.append(categoryIntro);
+    }
+
+    category.sections.forEach((section) => {
+      const sectionElement = document.createElement("section");
+      sectionElement.className = "menu-section";
+      const sectionTitle = document.createElement("h3");
+      sectionTitle.textContent = section.title;
+      sectionElement.append(sectionTitle);
+
+      if (section.intro) {
+        const sectionIntro = document.createElement("p");
+        sectionIntro.className = "menu-section-intro";
+        sectionIntro.textContent = section.intro;
+        sectionElement.append(sectionIntro);
+      }
+
+      const items = document.createElement("ul");
+      items.className = "menu-items";
+      section.items.forEach((item) => {
+        const listItem = document.createElement("li");
+        listItem.className = "menu-item";
+        const row = document.createElement("div");
+        row.className = "menu-item-row";
+
+        const name = document.createElement("div");
+        name.className = "menu-item-name";
+        const strong = document.createElement("strong");
+        if (item.cat) strong.append(document.createTextNode("🐾 "));
+        strong.append(document.createTextNode(item.name));
+        name.append(strong);
+
+        if (item.size) {
+          const size = document.createElement("span");
+          size.className = "menu-item-size";
+          size.textContent = ` (${item.size})`;
+          name.append(size);
+        }
+        if (item.vegan && categoryId !== "vegan") {
+          const leaf = document.createElement("span");
+          leaf.className = "menu-item-mark";
+          leaf.setAttribute("aria-label", "Vegánska položka");
+          leaf.textContent = " 🌿";
+          name.append(leaf);
+        }
+
+        const price = document.createElement("span");
+        price.className = "menu-item-price";
+        price.textContent = item.price;
+        row.append(name, price);
+        listItem.append(row);
+
+        if (item.description) {
+          const description = document.createElement("p");
+          description.className = "menu-item-description";
+          description.textContent = item.description;
+          listItem.append(description);
+        }
+        items.append(listItem);
+      });
+      sectionElement.append(items);
+      menuList.append(sectionElement);
+    });
+
+    if (categoryId === "seasonal") {
+      if (category.alcoholNote) {
+        const alcoholNote = document.createElement("p");
+        alcoholNote.className = "menu-alcohol-note";
+        alcoholNote.textContent = category.alcoholNote;
+        menuList.append(alcoholNote);
+      }
+    }
+    if (category.plantNote) {
+      const plantNote = document.createElement("p");
+      plantNote.className = "menu-category-note";
+      plantNote.textContent = category.plantNote;
+      menuList.append(plantNote);
+    }
+    if (category.note) {
+      const note = document.createElement("p");
+      categoryId === "alcohol"
+        ? note.classList.add("menu-alcohol-note")
+        : note.classList.add("menu-category-note");
+      note.textContent = category.note;
+      menuList.append(note);
+    }
+  };
+
+  categoryButtons.forEach((button, index) => {
+    button.addEventListener("click", () => {
+      renderMenu(button.dataset.category);
+    });
+    button.addEventListener("keydown", (event) => {
+      if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return;
+      event.preventDefault();
+      let nextIndex = index;
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") nextIndex = (index + 1) % categoryButtons.length;
+      if (event.key === "ArrowLeft" || event.key === "ArrowUp") nextIndex = (index - 1 + categoryButtons.length) % categoryButtons.length;
+      if (event.key === "Home") nextIndex = 0;
+      if (event.key === "End") nextIndex = categoryButtons.length - 1;
+      categoryButtons[nextIndex].focus();
+      renderMenu(categoryButtons[nextIndex].dataset.category);
+    });
+  });
+
+  renderMenu("seasonal");
+  preloadMenuPhoto("img/ponuka/sezonna.webp");
+
+  const preloadRemainingMenuPhotos = () => {
+    Object.entries(menuCategories).forEach(([categoryId, category]) => {
+      if (categoryId !== "seasonal") preloadMenuPhoto(category.photo);
+    });
+  };
+
+  if ("requestIdleCallback" in window) {
+    window.requestIdleCallback(preloadRemainingMenuPhotos, { timeout: 1500 });
+  } else {
+    window.setTimeout(preloadRemainingMenuPhotos, 300);
+  }
 }
